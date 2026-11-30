@@ -84,14 +84,15 @@
   }
 
   var style = document.createElement('style');
-  style.textContent = '.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;padding:16px 18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.85);display:grid;gap:12px;font-size:14.5px;line-height:1.55}.consent p{margin:0}.consent a{color:var(--accent)}.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.consent .btn{width:100%;border-color:var(--muted)}.footer-btn{all:unset;cursor:pointer}.footer-btn:hover{color:var(--ink)}.footer-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}';
+  style.textContent = '.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;padding:16px 18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.85);display:grid;gap:12px;font-size:14.5px;line-height:1.55}.consent p{margin:0}.consent a{color:var(--accent)}.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.consent .btn{width:100%;border-color:var(--muted)}@media (max-width:560px){.consent{left:10px;right:10px;bottom:10px;padding:12px 14px;gap:8px;font-size:12.5px;line-height:1.45}.consent .btn{min-height:40px;padding-top:8px;padding-bottom:8px}}.footer-btn{all:unset;cursor:pointer}.footer-btn:hover{color:var(--ink)}.footer-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}';
   document.head.appendChild(style);
 
-  var nav = document.querySelector('footer nav');
+  var slot = document.querySelector('footer [data-cookie-slot]');
+  var nav = slot || document.querySelector('footer nav');
   if (nav) {
     var again = document.createElement('button'); again.type = 'button'; again.className = 'footer-btn'; again.textContent = 'Cookie settings';
     again.addEventListener('click', function () { open(); banner.querySelector('button').focus(); });
-    nav.appendChild(again);
+    if (slot) { var li = document.createElement('li'); li.appendChild(again); slot.appendChild(li); } else { nav.appendChild(again); }
   }
 
   var choice = read();

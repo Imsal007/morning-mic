@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4fc3f82b">
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -53,7 +53,7 @@
       {"@type":"Question","name":"What can I practise?","acceptedAnswer":{"@type":"Answer","text":"There are three tracks. Public speaking covers pitches, talks, camera work and Q&A. Articulation covers pace, clear consonants, stress, intonation and cutting filler words. Subject-matter expertise covers explaining what you know clearly and briefly. Your ladder can combine all three."}},
       {"@type":"Question","name":"How much time does it take?","acceptedAnswer":{"@type":"Answer","text":"About ten minutes a day. Modules are made of short drills, so you can finish a session before your first meeting."}},
       {"@type":"Question","name":"Do I have to speak in front of anyone?","acceptedAnswer":{"@type":"Answer","text":"No. You practise alone in your own space. There is no audience, no group call and no leaderboard."}},
-      {"@type":"Question","name":"How is it different from a public speaking course or a coach?","acceptedAnswer":{"@type":"Answer","text":"A course teaches everyone the same content, and a coach costs hundreds per hour and depends on your calendar. Founder Rehearsal gives you modules written around your own goal and material, a daily practice habit, and recordings that let you hear your own progress."}},
+      {"@type":"Question","name":"How is it different from a public speaking course or a coach?","acceptedAnswer":{"@type":"Answer","text":"A course usually teaches everyone the same content, and coaching sessions have to fit two calendars. Founder Rehearsal gives you modules written around your own goal and material, a daily practice habit, and recordings that let you hear your own progress."}},
       {"@type":"Question","name":"How do I see my progress?","acceptedAnswer":{"@type":"Answer","text":"Every take is saved in your space. You can play your first recording next to your latest, and see which modules you have passed."}},
       {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The price depends on the modules built around your needs. Send us your application and we will get in touch, agree your goal and modules, and give you your price before you commit to anything."}},
       {"@type":"Question","name":"How do I join?","acceptedAnswer":{"@type":"Answer","text":"Fill in the application form with the one thing you want to fix. We reply personally to arrange a short call and build your first modules."}}
@@ -92,7 +92,7 @@
     <div>
       <span class="pill"><i></i>Founder Rehearsal: founding cohort open by application</span>
       <h1>Rehearse in private. <em>Walk in ready.</em></h1>
-      <p class="lede">You built the company. Now sound like it. Founder Rehearsal is a private speaking practice platform for founders, customised to each founder's needs. Rehearse the pitch, the talk or the hard question for ten minutes a day, on modules built around your own goal and material. You move on only when you can hear the difference.</p>
+      <p class="lede">You built the company. Now sound like it. Founder Rehearsal is a private speaking practice platform for founders, customised to each founder's needs. Practise your pitch, talk or hard question on modules built around your own goal.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#apply">Apply for the founding cohort</a>
         <a class="btn btn-ghost" href="#tracks">See what you can practise</a>
@@ -125,7 +125,7 @@
     <span><b>Private by default</b>Nobody hears a take but you.</span>
     <span><b>Built around you</b>Your goal, your subject, your numbers.</span>
     <span><b>Ten minutes a day</b>Short drills before the first meeting.</span>
-    <span><b>Simple sign in</b>An emailed link. No password.</span>
+    <span><b>Simple sign in</b>With your Google account. No new password.</span>
   </div>
 </div>
 
@@ -134,7 +134,7 @@
     <div class="head reveal">
       <span class="eyebrow">Before and after</span>
       <h2 class="h2">Don't take our word for it. <em>Hear your own.</em></h2>
-      <p class="lede">Every take is saved in your space, so your first recording sits next to your latest. This is the kind of change the drills are built to produce.</p>
+      <p class="lede">Every take is saved in your space, so your first recording sits next to your latest. Play both versions of the same answer. This is the kind of change the drills aim for.</p>
     </div>
 
     <div class="ba reveal" id="ba" data-state="before">
@@ -143,7 +143,7 @@
           <button type="button" aria-pressed="true" data-set="before">Day 1</button>
           <button type="button" aria-pressed="false" data-set="after">Day 30</button>
         </div>
-        <span class="ba-note">Illustration. In your space these are your own recordings.</span>
+        <span class="ba-note">Illustration with an AI voice, not a member's result. In your space you hear your own recordings.</span>
       </div>
 
       <div class="stage" aria-hidden="true">
@@ -188,11 +188,13 @@
         <div class="take">
           <span class="take-label">Day 1 · "What does your company do?"</span>
           <blockquote>So, <span class="f">um</span>, <span class="f">basically</span> what we do is, <span class="f">like</span>, we're <span class="f">kind of</span> a platform that, <span class="f">you know</span>, helps companies <span class="f">sort of</span> manage their, <span class="f">um</span>, their onboarding, and, <span class="f">yeah</span>, it's <span class="f">basically</span> really flexible, so…</blockquote>
+          <div class="ba-player"><button type="button" class="btn btn-primary btn-sm ba-play" data-audio="baAudio1" data-label="Play Day 1"><i aria-hidden="true"></i><span>Play Day 1</span></button><span class="ba-time">0:12</span></div>
+          <audio id="baAudio1" src="assets/audio/day1.mp3" preload="none"></audio>
         </div>
         <dl class="stats">
-          <div class="stat"><dt>Pace</dt><dd>192<small>words a minute</small></dd></div>
           <div class="stat"><dt>Filler words</dt><dd>9<small>in one answer</small></dd></div>
-          <div class="stat"><dt>Time to the point</dt><dd>41s<small>and still going</small></dd></div>
+          <div class="stat"><dt>Time to the point</dt><dd>None<small>no clear point</small></dd></div>
+          <div class="stat"><dt>How it ends</dt><dd>“So…”<small>trails off</small></dd></div>
         </dl>
       </div>
 
@@ -200,11 +202,13 @@
         <div class="take">
           <span class="take-label">Day 30 · Same question</span>
           <blockquote>We cut new-hire onboarding from three weeks to four days. <span class="p">pause</span> Last quarter, a two-hundred-person team had every new starter productive in week one. <span class="p">pause</span> I'd like to show you how.</blockquote>
+          <div class="ba-player"><button type="button" class="btn btn-primary btn-sm ba-play" data-audio="baAudio30" data-label="Play Day 30"><i aria-hidden="true"></i><span>Play Day 30</span></button><span class="ba-time">0:11</span></div>
+          <audio id="baAudio30" src="assets/audio/day30.mp3" preload="none"></audio>
         </div>
         <dl class="stats">
-          <div class="stat"><dt>Pace</dt><dd>148<small>words a minute</small></dd></div>
           <div class="stat"><dt>Filler words</dt><dd>0<small>in one answer</small></dd></div>
           <div class="stat"><dt>Time to the point</dt><dd>4s<small>first sentence</small></dd></div>
+          <div class="stat"><dt>How it ends</dt><dd>Ask<small>“I'd like to show you how”</small></dd></div>
         </dl>
       </div>
     </div>
@@ -275,7 +279,7 @@
     <ol class="steps">
       <li class="reveal"><h3>Tell us the one thing</h3><p>When you apply, name what you want to fix and any date you are working towards.</p></li>
       <li class="reveal"><h3>We build your ladder</h3><p>You get modules written around your goal, your subject and your own material.</p></li>
-      <li class="reveal"><h3>Ten minutes a day</h3><p>Sign in with an emailed link, read the cue, record, listen back. Short drills that fit before your first meeting.</p></li>
+      <li class="reveal"><h3>Ten minutes a day</h3><p>Sign in with Google, read the cue, record, listen back. Short drills that fit before your first meeting.</p></li>
       <li class="reveal"><h3>Pass when you can hear it</h3><p>Each module has a clear pass rule. Meet it, feel sure of it, and the next one unlocks.</p></li>
     </ol>
   </div>
@@ -409,7 +413,7 @@
       <details><summary>What can I practise?</summary><p>There are three tracks. Public speaking covers pitches, talks, camera work and Q&amp;A. Articulation covers pace, clear consonants, stress, intonation and cutting filler words. Subject-matter expertise covers explaining what you know clearly and briefly. Your ladder can combine all three.</p></details>
       <details><summary>How much time does it take?</summary><p>About ten minutes a day. Modules are made of short drills, so you can finish a session before your first meeting.</p></details>
       <details><summary>Do I have to speak in front of anyone?</summary><p>No. You practise alone in your own space. There is no audience, no group call and no leaderboard.</p></details>
-      <details><summary>How is it different from a public speaking course or a coach?</summary><p>A course teaches everyone the same content, and a coach costs hundreds per hour and depends on your calendar. Founder Rehearsal gives you modules written around your own goal and material, a daily practice habit, and recordings that let you hear your own progress.</p></details>
+      <details><summary>How is it different from a public speaking course or a coach?</summary><p>A course usually teaches everyone the same content, and coaching sessions have to fit two calendars. Founder Rehearsal gives you modules written around your own goal and material, a daily practice habit, and recordings that let you hear your own progress.</p></details>
       <details><summary>How do I see my progress?</summary><p>Every take is saved in your space. You can play your first recording next to your latest, and see which modules you have passed.</p></details>
       <details><summary>What does it cost?</summary><p>The price depends on the modules built around your needs. Send us your application and we will get in touch, agree your goal and modules, and give you your price before you commit to anything.</p></details>
       <details><summary>How do I join?</summary><p>Fill in the <a href="#apply">application form</a> with the one thing you want to fix. We reply personally to arrange a short call and build your first modules.</p></details>
@@ -427,20 +431,50 @@
 
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Founder Rehearsal</span>
-    <nav aria-label="Footer">
-      <a href="#tracks">What you can practise</a>
-      <a href="#progress">Before and after</a>
-      <a href="#how">How it works</a>
-      <a href="guides/">Guides</a>
-      <a href="#faq">FAQ</a>
-      <a href="#apply">Apply</a>
-      <a href="app/">Sign in</a>
-      <a href="https://www.linkedin.com/company/founderrehearsal/" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61596932642948" rel="noopener">Facebook</a><a href="https://www.instagram.com/founderrehearsal1/" rel="noopener">Instagram</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="cookies/">Cookies</a>
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#131C25"/><polygon points="26,9 38,9 52,50 12,50" fill="#45BDB3" opacity=".3"/><circle cx="32" cy="30" r="6.5" fill="#45BDB3"/><path d="M22 50V46a10 10 0 0 1 20 0v4z" fill="#45BDB3"/></svg> Founder Rehearsal</a>
+      <p class="foot-line">Rehearse in private. <em>Walk in ready.</em></p>
+      <ul class="foot-social" aria-label="Founder Rehearsal on social media">
+        <li><a href="https://www.linkedin.com/company/founderrehearsal/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596932642948" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/founderrehearsal1/" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div>
+        <p class="foot-h">Product</p>
+        <ul>
+          <li><a href="#tracks">What you can practise</a></li>
+          <li><a href="#progress">Before and after</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#apply">Apply</a></li>
+          <li><a href="app/">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Learn</p>
+        <ul>
+          <li><a href="guides/">All guides</a></li>
+          <li><a href="guides/pitch-practice-for-founders/">Pitch practice</a></li>
+          <li><a href="guides/stop-saying-um/">Stop saying um</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Legal</p>
+        <ul data-cookie-slot>
+          <li><a href="privacy/">Privacy</a></li>
+          <li><a href="terms/">Terms</a></li>
+          <li><a href="cookies/">Cookies</a></li>
+        </ul>
+      </div>
     </nav>
-    <p style="flex-basis:100%;margin:0">Founder Rehearsal is run by SAL Digital Solutions Ltd, registered in England and Wales, company no. 17464493. Registered office: Suite 25, 95 Miles Road, Mitcham CR4 3FH.</p>
+    <div class="foot-base">
+      <p>&copy; <span id="yr">2026</span> Founder Rehearsal</p>
+      <p>Founder Rehearsal is run by SAL Digital Solutions Ltd, registered in England and Wales, company no. 17464493. Registered office: Suite 25, 95 Miles Road, Mitcham CR4 3FH.</p>
+    </div>
   </div>
 </footer>
 
@@ -482,6 +516,24 @@
   ba.querySelectorAll('[data-set]').forEach(function(b){
     b.addEventListener('click', function(){ clearInterval(baTimer); baTimer = null; setBA(b.dataset.set); });
   });
+  // hear the two versions. A visitor who presses play takes over from the auto switch.
+  var plays = ba.querySelectorAll('.ba-play');
+  function stopAudio(){
+    plays.forEach(function(b){ var a = document.getElementById(b.dataset.audio); a.pause(); b.classList.remove('on'); b.querySelector('span').textContent = b.dataset.label; });
+  }
+  plays.forEach(function(b){
+    var a = document.getElementById(b.dataset.audio);
+    b.addEventListener('click', function(){
+      var wasOn = b.classList.contains('on');
+      clearInterval(baTimer); baTimer = null; stopAudio();
+      if (wasOn) return;
+      a.currentTime = 0; b.classList.add('on'); b.querySelector('span').textContent = 'Stop';
+      a.play().catch(function(err){ if (err && err.name === 'AbortError') return; stopAudio(); b.querySelector('span').textContent = 'Could not play. Try again'; });
+    });
+    a.addEventListener('ended', stopAudio);
+  });
+  ba.querySelectorAll('[data-set]').forEach(function(x){ x.addEventListener('click', stopAudio); });
+
   // plays by itself while on screen, until the visitor takes over
   if (!reduce && 'IntersectionObserver' in window) {
     var touched = false;
@@ -538,6 +590,6 @@
   }
 })();
 </script>
-<script src="analytics.js?v=04e1a057"></script>
+<script src="analytics.js?v=2c369cf6"></script>
 </body>
 </html>

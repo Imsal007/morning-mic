@@ -28,7 +28,7 @@
   $('btnGoogle').addEventListener('click', function () {
     say($('outMsg'));
     sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here } }).then(function (r) {
-      if (r.error) say($('outMsg'), 'err', 'Google sign in is not switched on yet. Use the email link below.');
+      if (r.error) say($('outMsg'), 'err', 'Google sign in did not start. Please try again, or email hello@founderrehearsal.com.');
     });
   });
   $('linkForm').addEventListener('submit', function (e) {
@@ -102,6 +102,7 @@
       b.addEventListener('click', function () { if (busy()) return; open = m; cueIdx = 0; resetReview(); renderLadder(); renderModule(); });
       li.appendChild(b); ol.appendChild(li);
     });
+    $('needBox').hidden = !(modules.length === 1 && !modules[0].scoring);
     var waiting = modules.length && modules.every(function (m) { return m.status === 'passed'; });
     $('ladderNote').textContent = waiting
       ? 'Your next modules are being written around your application. We will email you when they are ready.'

@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0A0F14">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=ea8f9fd8">
-<link rel="stylesheet" href="app.css?v=aa488674">
+<link rel="stylesheet" href="../styles.css?v=4fc3f82b">
+<link rel="stylesheet" href="app.css?v=76ef5ae0">
 </head>
 <body class="app">
 
@@ -41,8 +41,8 @@
         <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
         Continue with Google
       </button>
-      <div class="or" id="orRow" hidden><span>or</span></div>
-      <form id="linkForm" class="plain" novalidate>
+      
+      <form id="linkForm" class="plain" novalidate hidden>
         <label>Email<input id="linkEmail" type="email" autocomplete="email" required placeholder="you@company.com"></label>
         <button class="btn btn-ghost" type="submit">Email me a sign-in link</button>
       </form>
@@ -75,6 +75,11 @@
       <span class="eyebrow">Your ladder</span>
       <ol class="ladder" id="ladder"></ol>
       <p class="ladder-cap" id="ladderNote"></p>
+      <div class="need" id="needBox" hidden>
+        <p>Your modules are built around you. Tell us your goal, your subject and any date you're working towards.</p>
+        <a class="btn btn-primary btn-sm" href="../#apply">Tell us what modules you need</a>
+        <p class="fine">Already sent it? You don't need to send it again.</p>
+      </div>
       <div class="compare" id="compare" hidden>
         <span class="eyebrow">Before and after</span>
         <div class="cmp"><span>First take <small id="cmpFirstWhen"></small></span><audio id="cmpFirst" controls preload="none"></audio></div>
@@ -245,6 +250,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="../config.js?v=b7cff98f"></script>
 <script src="practice.js?v=666bd06e"></script>
-<script src="app.js?v=2efef234"></script>
+<script src="app.js?v=9de20691"></script>
 </body>
 </html>

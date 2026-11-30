@@ -151,3 +151,7 @@ dialog .cta-row{margin-top:6px}
 
 @media (max-width:860px){.room{grid-template-columns:1fr}.side{position:static;order:2}.takes li{grid-template-columns:1fr auto}.takes li audio{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){.recbtn,.recbtn i{transition:none}}
+
+.need{margin-top:14px;padding:16px;border:1px solid var(--accent);border-radius:14px;display:grid;gap:10px}
+.need p{margin:0}
+.need .btn{justify-content:center;text-align:center}
