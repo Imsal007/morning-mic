@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4fc3f82b">
+<link rel="stylesheet" href="styles.css?v=5c1cbf4c">
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -90,13 +90,14 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="pill"><i></i>Founder Rehearsal: founding cohort open by application</span>
+      <span class="pill"><i></i>Founder Rehearsal: open by application</span>
       <h1>Rehearse in private. <em>Walk in ready.</em></h1>
       <p class="lede">You built the company. Now sound like it. Founder Rehearsal is a private speaking practice platform for founders, customised to each founder's needs. Practise your pitch, talk or hard question on modules built around your own goal.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#apply">Apply for the founding cohort</a>
+        <a class="btn btn-primary" href="#apply">Start my speaking practice</a>
         <a class="btn btn-ghost" href="#tracks">See what you can practise</a>
       </div>
+      <p class="cta-note">Tell us what you need. We build your modules.</p>
       <ul class="trust">
         <li>Your own private space</li>
         <li>Ten minutes a day</li>
@@ -139,9 +140,17 @@
 
     <div class="ba reveal" id="ba" data-state="before">
       <div class="ba-bar">
-        <div class="seg" role="group" aria-label="Choose recording">
-          <button type="button" aria-pressed="true" data-set="before">Day 1</button>
-          <button type="button" aria-pressed="false" data-set="after">Day 30</button>
+        <div class="ba-days" role="group" aria-label="Choose a day or play it">
+          <div class="ba-day">
+            <div class="seg"><button type="button" aria-pressed="true" data-set="before">Day 1</button></div>
+            <button type="button" class="ba-play" data-audio="baAudio1" data-day="before" data-label="Play"><i aria-hidden="true"></i><span>Play</span><span class="vh"> Day 1 recording, 12 seconds</span></button>
+          </div>
+          <div class="ba-day">
+            <div class="seg"><button type="button" aria-pressed="false" data-set="after">Day 30</button></div>
+            <button type="button" class="ba-play" data-audio="baAudio30" data-day="after" data-label="Play"><i aria-hidden="true"></i><span>Play</span><span class="vh"> Day 30 recording, 11 seconds</span></button>
+          </div>
+          <audio id="baAudio1" src="assets/audio/day1.mp3" preload="none"></audio>
+          <audio id="baAudio30" src="assets/audio/day30.mp3" preload="none"></audio>
         </div>
         <span class="ba-note">Illustration with an AI voice, not a member's result. In your space you hear your own recordings.</span>
       </div>
@@ -188,8 +197,6 @@
         <div class="take">
           <span class="take-label">Day 1 · "What does your company do?"</span>
           <blockquote>So, <span class="f">um</span>, <span class="f">basically</span> what we do is, <span class="f">like</span>, we're <span class="f">kind of</span> a platform that, <span class="f">you know</span>, helps companies <span class="f">sort of</span> manage their, <span class="f">um</span>, their onboarding, and, <span class="f">yeah</span>, it's <span class="f">basically</span> really flexible, so…</blockquote>
-          <div class="ba-player"><button type="button" class="btn btn-primary btn-sm ba-play" data-audio="baAudio1" data-label="Play Day 1"><i aria-hidden="true"></i><span>Play Day 1</span></button><span class="ba-time">0:12</span></div>
-          <audio id="baAudio1" src="assets/audio/day1.mp3" preload="none"></audio>
         </div>
         <dl class="stats">
           <div class="stat"><dt>Filler words</dt><dd>9<small>in one answer</small></dd></div>
@@ -202,8 +209,6 @@
         <div class="take">
           <span class="take-label">Day 30 · Same question</span>
           <blockquote>We cut new-hire onboarding from three weeks to four days. <span class="p">pause</span> Last quarter, a two-hundred-person team had every new starter productive in week one. <span class="p">pause</span> I'd like to show you how.</blockquote>
-          <div class="ba-player"><button type="button" class="btn btn-primary btn-sm ba-play" data-audio="baAudio30" data-label="Play Day 30"><i aria-hidden="true"></i><span>Play Day 30</span></button><span class="ba-time">0:11</span></div>
-          <audio id="baAudio30" src="assets/audio/day30.mp3" preload="none"></audio>
         </div>
         <dl class="stats">
           <div class="stat"><dt>Filler words</dt><dd>0<small>in one answer</small></dd></div>
@@ -318,13 +323,13 @@
 <section id="apply">
   <div class="wrap cohort">
     <div class="head reveal">
-      <span class="eyebrow">Founding cohort</span>
-      <h2 class="h2">A small first group, <em>set up personally.</em></h2>
-      <p class="lede">Founder Rehearsal is opening to a small founding cohort. You tell us what you need, we talk, and your first modules are built by hand around your answers.</p>
+      <span class="eyebrow">How to join</span>
+      <h2 class="h2">Your public speaking <em>starts here.</em></h2>
+      <p class="lede">You tell us what you need, we talk, and your first modules are built by hand around your answers.</p>
       <ul class="list">
         <li><span><b>A personal reply.</b> A person reads every application and writes back.</span></li>
         <li><span><b>A short call first.</b> We agree your goal and your modules, then give you a price for them before you commit to anything.</span></li>
-        <li><span><b>A say in what gets built.</b> Founding members shape the product.</span></li>
+        <li><span><b>A say in what gets built.</b> Early members help shape the product.</span></li>
       </ul>
     </div>
 
@@ -425,7 +430,7 @@
   <div class="wrap reveal">
     <h2 class="h2">The next time someone hands you the mic, <em>take it.</em></h2>
     <p class="lede">Ten minutes tomorrow is where it starts.</p>
-    <div class="cta-row"><a class="btn btn-primary" href="#apply">Apply for the founding cohort</a></div>
+    <div class="cta-row"><a class="btn btn-primary" href="#apply">Start my speaking practice</a></div>
   </div>
 </section>
 
@@ -527,6 +532,7 @@
       var wasOn = b.classList.contains('on');
       clearInterval(baTimer); baTimer = null; stopAudio();
       if (wasOn) return;
+      setBA(b.dataset.day);
       a.currentTime = 0; b.classList.add('on'); b.querySelector('span').textContent = 'Stop';
       a.play().catch(function(err){ if (err && err.name === 'AbortError') return; stopAudio(); b.querySelector('span').textContent = 'Could not play. Try again'; });
     });
