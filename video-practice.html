@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Morning Mic Video Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9efee; --panel:#f7faf9; --panel2:#ffffff; --ink:#0a1418; --muted:#4d6268;
+    --line:#c9d8d5; --teal:#0d7a70; --teal-bright:#45bdb3; --navy:#0a0f14;
+    --amber:#b45309; --red:#b42318; --chip:#dcebe8; --shadow:0 18px 44px rgba(10,20,24,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f14; --panel:#101a20; --panel2:#14222a; --ink:#eef6f4; --muted:#a7bcb8;
+      --line:#263a42; --teal:#45bdb3; --chip:#17303a; --shadow:0 18px 44px rgba(0,0,0,.45);
+      --amber:#f2b25c; --red:#ff9a8a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 40px}
+  .kicker{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 12px;max-width:16ch}
+  h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.65rem;margin:0 0 6px}
+  h3{font-size:1.02rem;margin:0 0 4px}
+  p{margin:0 0 12px}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:62ch}
+  .safe{
+    display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;margin:20px 0 30px;max-width:760px;
+  }
+  .safe .dot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--teal-bright);margin-top:6px}
+  .safe p{margin:0;color:var(--muted)} .safe strong{color:var(--ink)}
+  section{margin:0 0 38px}
+  .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+  .section-head p{color:var(--muted);margin:0;max-width:56ch}
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .topic{
+    text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
+    padding:16px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px;width:100%;
+  }
+  .topic:hover{border-color:var(--teal)}
+  .topic[aria-pressed="true"]{border-color:var(--teal);background:var(--panel2);box-shadow:var(--shadow)}
+  .topic .tag{display:inline-block;background:var(--chip);color:var(--teal);font-weight:700;font-size:.75rem;
+    letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .topic p{color:var(--muted);font-size:.94rem;margin:0}
+  .topic .meta{margin-top:10px;font-size:.85rem;font-weight:600;color:var(--teal)}
+  .custom{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+  .custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.custom-grid{grid-template-columns:1fr}}
+  label{font-weight:600;font-size:.92rem;display:block;margin-bottom:6px}
+  input[type="text"],textarea,select{
+    width:100%;font:inherit;color:var(--ink);background:var(--panel2);border:1.5px solid var(--line);
+    border-radius:12px;padding:11px 12px;min-height:44px;
+  }
+  textarea{min-height:110px;resize:vertical}
+  .full{grid-column:1/-1}
+  .hint{font-size:.88rem;color:var(--muted);margin-top:6px}
+  button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1.5px solid transparent;padding:10px 20px;font-weight:700}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-primary{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#06231f}}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--teal)}
+  .btn-record{background:#c62f22;color:#fff}
+  .studio{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start}
+  @media(max-width:820px){.studio{grid-template-columns:1fr}}
+  .stage{
+    position:relative;background:#05090c;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+    aspect-ratio:9/16;max-height:min(78vh,720px);width:100%;margin:0 auto;
+  }
+  @media(max-width:820px){.stage{max-width:430px}}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+  .stage .empty{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:28px;color:#cfe3df;gap:8px;
+  }
+  .stage .empty .big{font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem;color:#fff;margin:0}
+  .stage .empty p{color:#9fb8b3;margin:0;max-width:30ch}
+  .rec-badge{
+    position:absolute;top:14px;left:14px;display:none;align-items:center;gap:8px;background:rgba(5,9,12,.72);
+    color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-variant-numeric:tabular-nums;z-index:5;
+  }
+  .rec-badge.on{display:inline-flex}
+  .rec-badge .pulse{width:10px;height:10px;border-radius:50%;background:#ff4b3a}
+  .countdown{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:6;
+    font-family:"Source Serif 4",Georgia,serif;font-size:7rem;color:#fff;background:rgba(5,9,12,.45);
+  }
+  .countdown.on{display:flex}
+  .prompter{
+    position:absolute;left:12px;right:12px;bottom:12px;z-index:4;height:38%;
+    background:rgba(5,12,14,.78);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+    overflow:hidden;pointer-events:none;
+  }
+  .prompter .fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,12,14,.9),transparent 22%,transparent 78%,rgba(5,12,14,.9));z-index:2}
+  .prompter-inner{position:absolute;left:0;right:0;top:0;padding:38% 20px 60%;color:#fff;font-weight:600;line-height:1.5;text-align:center;will-change:transform}
+  .prompter.hidden{display:none}
+  .stage-error{
+    position:absolute;left:12px;right:12px;top:12px;z-index:7;display:none;
+    background:#3a130e;color:#ffd9d2;border:1px solid #8a3a2c;border-radius:14px;padding:12px 14px;font-size:.94rem;
+  }
+  .stage-error.on{display:block}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+  .panel + .panel{margin-top:14px}
+  .now-topic{font-family:"Source Serif 4",Georgia,serif;font-size:1.45rem;line-height:1.25;margin:0 0 6px}
+  .goal{color:var(--muted);margin:0 0 4px}
+  .script-box{
+    background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;
+    font-size:1.05rem;line-height:1.65;max-height:260px;overflow:auto;margin:14px 0;
+  }
+  .tips{margin:0;padding-left:20px;color:var(--muted)}
+  .tips li{margin-bottom:4px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .controls button{flex:1 1 auto}
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:560px){.sliders{grid-template-columns:1fr}}
+  .sliders label{margin-bottom:2px}
+  input[type="range"]{width:100%;min-height:36px;accent-color:var(--teal)}
+  .toggle-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+  .toggle-row label{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-height:44px;margin:0;cursor:pointer}
+  .toggle-row input{width:22px;height:22px;accent-color:var(--teal)}
+  .status{font-weight:600;color:var(--teal);min-height:1.5em;margin:8px 0 0}
+  .status.warn{color:var(--amber)}
+  .takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .take{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .take video,.take audio{width:100%;border-radius:12px;background:#05090c}
+  .take video{aspect-ratio:9/16;object-fit:cover;max-height:380px}
+  .take .take-meta{font-size:.9rem;color:var(--muted);margin:10px 0}
+  .take .take-meta strong{color:var(--ink);display:block;font-size:.98rem}
+  .take .controls{margin:0}
+  .take .controls button,.take .controls a{flex:1 1 auto;text-align:center}
+  .take a.btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;
+    padding:10px 16px;font-weight:700;text-decoration:none;background:var(--teal);color:#fff;
+  }
+  @media (prefers-color-scheme: dark){.take a.btn{color:#06231f}}
+  .empty-takes{border:1.5px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:var(--chip);color:var(--teal);font-weight:800;margin-bottom:10px;
+  }
+  .step p{color:var(--muted);margin:0;font-size:.95rem}
+  code{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:.9em}
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .sticky-inner{max-width:1120px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .sticky-inner .where{flex:1;min-width:0;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:560px){.sticky-inner .where{display:none}.sticky-inner button{flex:1}}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  footer{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Morning Mic &middot; New video section</p>
+  <h1>Practise on camera, topic by topic.</h1>
+  <p class="lede">Pick a topic, read the words on the teleprompter, and record yourself saying them.
+  Watch the take back, keep the best one, and send it to Muse for the split-screen edit.
+  One topic at a time, under a minute each. That is how the camera starts to feel normal.</p>
+
+  <div class="safe" role="note">
+    <span class="dot" aria-hidden="true"></span>
+    <p><strong>Your existing Morning Mic is untouched.</strong> This is a separate section.
+    Nothing here changes, replaces, or deletes anything already in your GitHub.
+    At the bottom of this page there is a button to download this section as its own new file,
+    <code>video-practice.html</code>, to add alongside the old one.</p>
+  </div>
+
+  <section aria-labelledby="topics-h">
+    <div class="section-head">
+      <div>
+        <h2 id="topics-h">1. Choose today&rsquo;s topic</h2>
+        <p>Tap a topic and its words load into the studio below. Or give your own topic at the end, and this page builds a practice section for it.</p>
+      </div>
+    </div>
+    <div class="topics" id="topicGrid"></div>
+
+    <form class="custom" id="customForm">
+      <h3>Your own topic</h3>
+      <p class="hint" style="margin-top:0">Tell Muse the topic in chat, or type it here now. Either way, you get a practice section for that topic.</p>
+      <div class="custom-grid">
+        <div>
+          <label for="customTitle">Topic</label>
+          <input type="text" id="customTitle" placeholder="e.g. Why reviews matter for salons" autocomplete="off">
+        </div>
+        <div>
+          <label for="customGoal">What should it do? (optional)</label>
+          <input type="text" id="customGoal" placeholder="e.g. Get salon owners to comment CHECK" autocomplete="off">
+        </div>
+        <div class="full">
+          <label for="customScript">Words to say</label>
+          <textarea id="customScript" placeholder="Write it the way you would say it out loud. Short sentences. One idea per sentence."></textarea>
+          <p class="hint" id="wordHint">About 90 to 110 words is roughly 40 seconds at a calm pace.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="submit" class="btn-primary">Create my topic section</button>
+      </div>
+      <p class="status" id="customStatus" role="status"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="studio-h" id="studioSection">
+    <div class="section-head">
+      <div>
+        <h2 id="studio-h">2. Record it</h2>
+        <p>Turn the camera on, press record, and read the scrolling words. If this app view will not open the camera, use your phone camera instead. It brings the video straight back here.</p>
+      </div>
+    </div>
+
+    <div class="studio">
+      <div class="stage" id="stage">
+        <video id="preview" autoplay muted playsinline aria-label="Camera preview"></video>
+        <div class="empty" id="stageEmpty">
+          <p class="big">Your camera goes here</p>
+          <p>Tall 9:16, the same shape as a Reel. Prop the phone up, look at the lens, shoulders relaxed.</p>
+        </div>
+        <div class="stage-error" id="stageError" role="alert"></div>
+        <div class="rec-badge" id="recBadge"><span class="pulse" aria-hidden="true"></span><span id="recTime">0:00</span></div>
+        <div class="countdown" id="countdown" aria-hidden="true">3</div>
+        <div class="prompter" id="prompter" aria-hidden="true">
+          <div class="prompter-inner" id="prompterInner"></div>
+          <div class="fade"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <p class="kicker" style="margin-bottom:4px">Now practising</p>
+          <p class="now-topic" id="nowTitle"></p>
+          <p class="goal" id="nowGoal"></p>
+          <div class="script-box" id="scriptBox" tabindex="0" aria-label="Words to say"></div>
+          <ul class="tips" id="nowTips"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Camera and recording</h3>
+          <div class="controls">
+            <button type="button" class="btn-primary" id="cameraBtn">Turn on camera</button>
+            <button type="button" class="btn-ghost" id="phoneBtn">Use phone camera instead</button>
+            <button type="button" class="btn-ghost" id="uploadBtn">Add a video I already recorded</button>
+          </div>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="voiceOnly"> Voice only, no camera</label>
+            <label><input type="checkbox" id="showPrompter" checked> Show teleprompter</label>
+          </div>
+          <div class="controls">
+            <button type="button" class="btn-record" id="recordBtn" disabled>Record</button>
+            <button type="button" class="btn-ghost" id="prompterBtn">Play words</button>
+            <button type="button" class="btn-ghost" id="prompterReset">Words back to start</button>
+          </div>
+          <div class="sliders">
+            <div>
+              <label for="speedRange">Word speed</label>
+              <input type="range" id="speedRange" min="18" max="90" value="42" step="2">
+            </div>
+            <div>
+              <label for="sizeRange">Word size</label>
+              <input type="range" id="sizeRange" min="17" max="34" value="23" step="1">
+            </div>
+          </div>
+          <p class="status" id="studioStatus" role="status">Choose a topic, then turn on the camera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="takes-h">
+    <div class="section-head">
+      <div>
+        <h2 id="takes-h">3. Your takes</h2>
+        <p>Watch each one back. Keep the take where you sound calm and finish your sentences. Download it, then send the file to Muse in chat for captions and the split-screen edit.</p>
+      </div>
+    </div>
+    <div id="takesArea">
+      <div class="empty-takes" id="emptyTakes">No takes yet. Your first one does not need to be good. It just needs to exist.</div>
+      <div class="takes" id="takesList"></div>
+    </div>
+    <p class="hint">Takes live in this tab only, so download the one you want to keep before you close the page.</p>
+  </section>
+
+  <section aria-labelledby="github-h">
+    <div class="section-head">
+      <div>
+        <h2 id="github-h">Put this section on GitHub, safely</h2>
+        <p>This adds a new file next to your existing Morning Mic. It does not replace it.</p>
+      </div>
+    </div>
+    <div class="safe" role="note" style="margin-top:0">
+      <span class="dot" aria-hidden="true"></span>
+      <p><strong>One honest limit.</strong> A web page on its own cannot save your recordings into GitHub
+      for Muse to collect automatically. That would need a private upload setup with sign-in, which this page does not have.
+      So for now the handoff is manual: download your best take and send it to Muse in chat.
+      If you want the hands-off version later, ask Muse to set up a private place for uploads first.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Download this section</h3>
+        <p>One file, everything inside it: topics, teleprompter, camera, and takes.</p>
+        <div class="controls"><button type="button" class="btn-primary" id="downloadPageBtn">Download video-practice.html</button></div>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Add it as a new file</h3>
+        <p>In your <code>morning-mic</code> repo, choose Add file, then Upload files, and add <code>video-practice.html</code>. Leave <code>index.html</code> exactly as it is.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Open and practise</h3>
+        <p>On GitHub Pages it opens at your site address with <code>/video-practice.html</code> on the end. GitHub Pages is secure, so the browser can ask to allow the camera there.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h3>Send the take to Muse</h3>
+        <p>Download your best take and send it in chat. Muse edits it, adds captions and the screen recording, and keeps track of how your speaking grows, take by take.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Morning Mic video practice, for Syed. Speak slower than feels natural, pause at full stops, and finish every word.
+    A clear, calm London voice is the goal. Not posh, not forced. Yours, on a good day.</p>
+  </footer>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <span class="where" id="stickyWhere">Pick a topic to start</span>
+    <button type="button" class="btn-ghost" id="stickyPhone">Phone camera</button>
+    <button type="button" class="btn-record" id="stickyRecord" disabled>Record</button>
+  </div>
+</div>
+
+<input type="file" id="phoneInput" class="visually-hidden" accept="video/*" capture="user" aria-label="Record with phone camera">
+<input type="file" id="uploadInput" class="visually-hidden" accept="video/*,audio/*" aria-label="Add a recorded video">
+
+<script>
+(function(){
+  "use strict";
+
+  var TOPICS = [
+    {
+      id:"google-message", tag:"Today's Reel", title:"Google moved your Message button",
+      goal:"For local business owners. Ends with the CHECK offer. About a minute at a calm pace.",
+      script:"If you run a local business, Google moved your Message button this month. It now sits right next to Call on Google Maps, so customers will actually see it. And you can now switch off a booking button you no longer want, straight from your profile. Here is the problem. If the wrong chat option is on, a customer messages a number nobody checks, or books through a site that takes a fee, and you never hear from them. Open your profile. Tap Edit profile, then Contact, and check which chat option is on, WhatsApp or text. If you put both in, Google only shows text, so pick the one you actually answer. Then tap Booking, and check which providers are listed. Turn off the one you no longer use. You can turn it back on anytime. Comment CHECK below and I will check your Google Business Profile and your reviews, and send you three fixes you can use.",
+      tips:["Say the first line to the lens, then relax.","Pause after \"Here is the problem.\" Let it land.","CHECK is the most important word. Slow down for it."]
+    },
+    {
+      id:"check", tag:"The offer", title:"Customers cannot find you on Google",
+      goal:"The short CHECK script. Use it when you want a quick, confident take.",
+      script:"If you run a local business and customers cannot find you on Google, start here. Search for what you do, plus your area, the way a customer would. If you are not in the first few results, people are choosing someone else, even if your work is better. Usually it is small things. One photo. Two reviews. No opening hours. No services listed. Those are fixable. Comment CHECK below and I will look at your Google Business Profile and your reviews, and send you three fixes you can use. Then a fifteen minute call, if you want it.",
+      tips:["Count the small things on your fingers. It looks natural.","Keep \"start here\" warm, not salesy."]
+    },
+    {
+      id:"explain", tag:"Speaking practice", title:"Explain your business in 60 seconds",
+      goal:"The answer to \"What do you do?\" Practise until it feels easy.",
+      script:"I help local businesses get found on Google, and turn that into real enquiries. Most owners I speak to are good at the work. The problem is customers cannot find them, or the profile does not give people a reason to call. So I fix the website, the Google profile, and the reviews, and I set up simple systems so enquiries do not get missed. I am based in London, and I work with trades, salons, accountants, and other local firms. If customers cannot find you, that is where we start.",
+      tips:["First sentence first. Answer, then explain.","Smile slightly on \"I am based in London.\""]
+    },
+    {
+      id:"first-sentence", tag:"Speaking practice", title:"Answer in your first sentence",
+      goal:"No warm-up, no rambling. The point comes first, every time.",
+      script:"Yes, I can help with that. Here is how it works. First, I look at your Google profile the way a customer sees it. Then I tell you the three things costing you enquiries. After that, you decide what you want fixed. That is it. No long sales talk. Most owners know within a week whether it is working, because the phone starts ringing from people who found them on Google. If you want me to look at yours, comment CHECK and I will send you the three fixes.",
+      tips:["Land \"Yes, I can help with that\" before anything else.","Short sentences. Breathe at every full stop."]
+    },
+    {
+      id:"london-voice", tag:"London voice", title:"Clear endings, calm pace",
+      goal:"Accent practice without forcing it. Finish every word, especially the last one.",
+      script:"Good morning. I help local businesses get found on Google. Better photos. Better reviews. Clear opening hours. When a customer searches near you, your business should be easy to find and easy to trust. Water the plants, answer the phone, reply to the review. Small things, done properly, every week. That is how a local business grows in London. Slowly, clearly, and for real.",
+      tips:["Finish \"better\", \"water\", \"properly\" without rushing the ending.","Half the speed you think you need. Calm reads as confident."]
+    },
+    {
+      id:"reviews", tag:"This week", title:"Reply to your Google reviews",
+      goal:"A useful tip owners can act on today. Good for saves and shares.",
+      script:"When did you last reply to a Google review? Owners tell me reviews do not matter, then wonder why the shop down the road gets the calls. A reply takes twenty seconds. Thank the person by name. Mention what they came in for. Keep it human. And if a review is unhappy, reply calmly and offer to put it right. Customers read your replies before they ever call you. That is your chance to sound like someone worth trusting. Reply to three reviews today, and see how it feels.",
+      tips:["Ask the opening question like you mean it. Pause after it.","\"Keep it human\" is the line people will remember."]
+    }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grid=$("topicGrid"), nowTitle=$("nowTitle"), nowGoal=$("nowGoal"), scriptBox=$("scriptBox"),
+      nowTips=$("nowTips"), prompter=$("prompter"), prompterInner=$("prompterInner"),
+      preview=$("preview"), stageEmpty=$("stageEmpty"), stageError=$("stageError"),
+      cameraBtn=$("cameraBtn"), phoneBtn=$("phoneBtn"), uploadBtn=$("uploadBtn"),
+      recordBtn=$("recordBtn"), stickyRecord=$("stickyRecord"), stickyPhone=$("stickyPhone"),
+      stickyWhere=$("stickyWhere"), statusEl=$("studioStatus"),
+      recBadge=$("recBadge"), recTime=$("recTime"), countdownEl=$("countdown"),
+      voiceOnly=$("voiceOnly"), showPrompter=$("showPrompter"),
+      speedRange=$("speedRange"), sizeRange=$("sizeRange"),
+      prompterBtn=$("prompterBtn"), prompterReset=$("prompterReset"),
+      phoneInput=$("phoneInput"), uploadInput=$("uploadInput"),
+      takesList=$("takesList"), emptyTakes=$("emptyTakes");
+
+  var current = TOPICS[0];
+  var stream = null, recorder = null, chunks = [], recording = false;
+  var recStart = 0, recTimer = null, takeCount = 0;
+  var prompterPlaying = false, prompterY = 0, prompterRAF = null, lastFrame = 0;
+
+  function setStatus(msg, warn){
+    statusEl.textContent = msg;
+    statusEl.className = "status" + (warn ? " warn" : "");
+  }
+  function showStageError(msg){
+    stageError.textContent = msg;
+    stageError.classList.add("on");
+  }
+  function clearStageError(){ stageError.classList.remove("on"); stageError.textContent=""; }
+  function fmtTime(sec){
+    sec = Math.max(0, Math.round(sec));
+    return Math.floor(sec/60) + ":" + ("0" + (sec%60)).slice(-2);
+  }
+  function wordsOf(text){ return text.trim() ? text.trim().split(/\s+/).length : 0; }
+
+  /* ---------- Topics ---------- */
+  function renderTopics(){
+    grid.innerHTML = "";
+    TOPICS.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "topic";
+      b.setAttribute("aria-pressed", t.id === current.id ? "true" : "false");
+      var secs = Math.round(wordsOf(t.script) / 2.4);
+      b.innerHTML = '<span class="tag"></span><h3></h3><p></p><p class="meta"></p>';
+      b.querySelector(".tag").textContent = t.tag;
+      b.querySelector("h3").textContent = t.title;
+      b.querySelector("p").textContent = t.goal;
+      b.querySelector(".meta").textContent = "About " + secs + " seconds at a calm pace";
+      b.addEventListener("click", function(){
+        loadTopic(t);
+        document.getElementById("studioSection").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  function loadTopic(t){
+    current = t;
+    nowTitle.textContent = t.title;
+    nowGoal.textContent = t.goal;
+    scriptBox.textContent = t.script;
+    nowTips.innerHTML = "";
+    (t.tips || []).forEach(function(tip){
+      var li = document.createElement("li"); li.textContent = tip; nowTips.appendChild(li);
+    });
+    prompterInner.textContent = t.script;
+    resetPrompter();
+    stickyWhere.textContent = t.title;
+    renderTopics();
+    setStatus("Topic loaded: " + t.title + ". Turn on the camera when you are ready.");
+  }
+
+  /* ---------- Custom topic ---------- */
+  var customScript = $("customScript"), wordHint = $("wordHint");
+  customScript.addEventListener("input", function(){
+    var w = wordsOf(customScript.value);
+    wordHint.textContent = w === 0
+      ? "About 90 to 110 words is roughly 40 seconds at a calm pace."
+      : w + " words, roughly " + Math.round(w/2.4) + " seconds at a calm pace.";
+  });
+  $("customForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = $("customTitle").value.trim();
+    var script = customScript.value.trim();
+    var goal = $("customGoal").value.trim();
+    var cs = $("customStatus");
+    if(!title || !script){
+      cs.textContent = "Give the topic a name and write the words to say, then create the section.";
+      cs.className = "status warn";
+      return;
+    }
+    var t = {
+      id: "custom-" + Date.now(), tag: "Your topic", title: title,
+      goal: goal || "Your own topic, in your own words.",
+      script: script,
+      tips: ["Read it once out loud before recording.","Short sentences. Pause at full stops.","Finish the last word of every sentence."]
+    };
+    TOPICS.unshift(t);
+    loadTopic(t);
+    cs.textContent = "Your topic section is ready in the studio below: " + title;
+    cs.className = "status";
+    document.getElementById("studioSection").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ---------- Teleprompter ---------- */
+  function applyPrompter(){
+    prompterInner.style.transform = "translateY(" + (-prompterY) + "px)";
+    prompterInner.style.fontSize = sizeRange.value + "px";
+  }
+  function resetPrompter(){
+    prompterY = 0; stopPrompter(); applyPrompter();
+  }
+  function stopPrompter(){
+    prompterPlaying = false;
+    if(prompterRAF) cancelAnimationFrame(prompterRAF);
+    prompterRAF = null;
+    prompterBtn.textContent = "Play words";
+  }
+  function stepPrompter(ts){
+    if(!prompterPlaying) return;
+    if(!lastFrame) lastFrame = ts;
+    var dt = (ts - lastFrame) / 1000; lastFrame = ts;
+    prompterY += Number(speedRange.value) * dt;
+    var maxY = Math.max(0, prompterInner.scrollHeight - prompter.clientHeight * 0.55);
+    if(prompterY >= maxY){ prompterY = maxY; applyPrompter(); stopPrompter(); return; }
+    applyPrompter();
+    prompterRAF = requestAnimationFrame(stepPrompter);
+  }
+  function playPrompter(){
+    if(prompterPlaying){ stopPrompter(); return; }
+    prompterPlaying = true; lastFrame = 0;
+    prompterBtn.textContent = "Pause words";
+    prompterRAF = requestAnimationFrame(stepPrompter);
+  }
+  prompterBtn.addEventListener("click", playPrompter);
+  prompterReset.addEventListener("click", resetPrompter);
+  speedRange.addEventListener("input", applyPrompter);
+  sizeRange.addEventListener("input", applyPrompter);
+  showPrompter.addEventListener("change", function(){
+    prompter.classList.toggle("hidden", !showPrompter.checked);
+  });
+
+  /* ---------- Camera ---------- */
+  function stopStream(){
+    if(stream){ stream.getTracks().forEach(function(tr){ tr.stop(); }); stream = null; }
+    preview.srcObject = null;
+  }
+  function friendlyError(err){
+    var name = err && err.name ? err.name : "";
+    if(name === "NotAllowedError" || name === "SecurityError"){
+      return "Camera permission was blocked. In Chrome, tap the padlock or tune icon by the address, allow Camera and Microphone for this site, then press Turn on camera again. Or tap Use phone camera instead, below.";
+    }
+    if(name === "NotFoundError" || name === "OverconstrainedError"){
+      return "No camera or microphone was found on this device. Tap Use phone camera instead, or add a video you already recorded.";
+    }
+    if(name === "NotReadableError"){
+      return "The camera is busy in another app. Close that app, then press Turn on camera again. Or use your phone camera instead.";
+    }
+    return "The camera could not start here. This app view may block it. Tap Use phone camera instead, it opens your phone camera and brings the video back here.";
+  }
+
+  function turnOnCamera(){
+    clearStageError();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showStageError("This browser view does not offer camera access. Tap Use phone camera instead, it opens your phone camera and brings the video back here.");
+      setStatus("Camera is not available in this view. Phone camera will work.", true);
+      return;
+    }
+    cameraBtn.disabled = true;
+    cameraBtn.textContent = "Asking for permission…";
+    setStatus("Asking for permission. Tap Allow if your browser asks.");
+    stopStream();
+
+    var attempts = voiceOnly.checked
+      ? [{audio:true, video:false}]
+      : [
+          {audio:true, video:{facingMode:"user", width:{ideal:1080}, height:{ideal:1920}}},
+          {audio:true, video:{facingMode:"user"}},
+          {audio:true, video:true}
+        ];
+
+    function tryNext(i){
+      if(i >= attempts.length){
+        cameraBtn.disabled = false;
+        cameraBtn.textContent = "Turn on camera";
+        return;
+      }
+      navigator.mediaDevices.getUserMedia(attempts[i]).then(function(s){
+        stream = s;
+        if(voiceOnly.checked){
+          stageEmpty.querySelector(".big").textContent = "Voice only";
+          stageEmpty.querySelector("p:last-child").textContent = "Microphone is on. Read the words and press Record.";
+          stageEmpty.style.display = "flex";
+        } else {
+          preview.srcObject = s;
+          stageEmpty.style.display = "none";
+        }
+        cameraBtn.disabled = false;
+        cameraBtn.textContent = voiceOnly.checked ? "Microphone on" : "Camera on";
+        recordBtn.disabled = false; stickyRecord.disabled = false;
+        setStatus(voiceOnly.checked
+          ? "Microphone is on. Press Record when you are ready."
+          : "Camera is on. Look at the lens, then press Record.");
+      }).catch(function(err){
+        if(i < attempts.length - 1 && err && err.name !== "NotAllowedError"){
+          tryNext(i + 1);
+        } else {
+          cameraBtn.disabled = false;
+          cameraBtn.textContent = "Turn on camera";
+          showStageError(friendlyError(err));
+          setStatus("Camera did not start. The message in the camera area explains the fix, and phone camera always works.", true);
+        }
+      });
+    }
+    tryNext(0);
+  }
+  cameraBtn.addEventListener("click", turnOnCamera);
+  voiceOnly.addEventListener("change", function(){
+    if(stream && !recording) turnOnCamera();
+  });
+
+  /* ---------- Recording ---------- */
+  function pickMime(){
+    if(typeof MediaRecorder === "undefined") return "";
+    var options = voiceOnly.checked
+      ? ["audio/mp4","audio/webm;codecs=opus","audio/webm"]
+      : ["video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+    for(var i=0;i<options.length;i++){
+      if(MediaRecorder.isTypeSupported(options[i])) return options[i];
+    }
+    return "";
+  }
+  function extFor(mime, kind){
+    if(mime && mime.indexOf("mp4") > -1) return kind === "audio" ? "m4a" : "mp4";
+    if(mime && mime.indexOf("webm") > -1) return "webm";
+    return kind === "audio" ? "m4a" : "mp4";
+  }
+
+  function startRecording(){
+    if(!stream){ turnOnCamera(); return; }
+    if(typeof MediaRecorder === "undefined"){
+      showStageError("Recording is not supported in this browser view. Tap Use phone camera instead, then send the take to Muse.");
+      return;
+    }
+    var n = 3;
+    countdownEl.textContent = n;
+    countdownEl.classList.add("on");
+    recordBtn.disabled = true; stickyRecord.disabled = true;
+    resetPrompter();
+    var tick = setInterval(function(){
+      n -= 1;
+      if(n <= 0){
+        clearInterval(tick);
+        countdownEl.classList.remove("on");
+        beginCapture();
+      } else {
+        countdownEl.textContent = n;
+      }
+    }, 800);
+  }
+
+  function beginCapture(){
+    chunks = [];
+    var mime = pickMime();
+    try{
+      recorder = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream);
+    }catch(e){
+      recorder = new MediaRecorder(stream);
+    }
+    recorder.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = finishRecording;
+    recorder.start(250);
+    recording = true;
+    recStart = Date.now();
+    recBadge.classList.add("on");
+    recTime.textContent = "0:00";
+    recordBtn.disabled = false; stickyRecord.disabled = false;
+    recordBtn.textContent = "Stop"; stickyRecord.textContent = "Stop";
+    setStatus("Recording. Read the words, calm and clear.");
+    if(showPrompter.checked && !prompterPlaying) playPrompter();
+    recTimer = setInterval(function(){
+      recTime.textContent = fmtTime((Date.now() - recStart) / 1000);
+    }, 250);
+  }
+
+  function stopRecording(){
+    if(recorder && recording) recorder.stop();
+  }
+
+  function finishRecording(){
+    recording = false;
+    clearInterval(recTimer);
+    recBadge.classList.remove("on");
+    stopPrompter();
+    recordBtn.textContent = "Record"; stickyRecord.textContent = "Record";
+    var kind = voiceOnly.checked ? "audio" : "video";
+    var mime = (recorder && recorder.mimeType) || pickMime() || (kind === "audio" ? "audio/mp4" : "video/mp4");
+    var blob = new Blob(chunks, {type:mime});
+    var secs = (Date.now() - recStart) / 1000;
+    if(blob.size === 0){
+      setStatus("That take came out empty. Try once more, or use the phone camera.", true);
+      return;
+    }
+    addTake(blob, kind, secs, extFor(mime, kind));
+    setStatus("Take saved below. Watch it back, then download the best one and send it to Muse.");
+  }
+
+  function toggleRecord(){ recording ? stopRecording() : startRecording(); }
+  recordBtn.addEventListener("click", toggleRecord);
+  stickyRecord.addEventListener("click", function(){
+    document.getElementById("studioSection").scrollIntoView({behavior:"smooth"});
+    toggleRecord();
+  });
+
+  /* ---------- Phone camera / upload ---------- */
+  function openPhone(){ clearStageError(); phoneInput.click(); }
+  phoneBtn.addEventListener("click", openPhone);
+  stickyPhone.addEventListener("click", openPhone);
+  uploadBtn.addEventListener("click", function(){ uploadInput.click(); });
+
+  function handleFile(input){
+    var file = input.files && input.files[0];
+    input.value = "";
+    if(!file) return;
+    var kind = file.type.indexOf("audio") === 0 ? "audio" : "video";
+    var ext = (file.name.split(".").pop() || (kind === "audio" ? "m4a" : "mp4")).toLowerCase();
+    var url = URL.createObjectURL(file);
+    var probe = document.createElement(kind);
+    probe.preload = "metadata";
+    probe.onloadedmetadata = function(){
+      addTake(file, kind, isFinite(probe.duration) ? probe.duration : 0, ext);
+      URL.revokeObjectURL(url);
+    };
+    probe.onerror = function(){ addTake(file, kind, 0, ext); URL.revokeObjectURL(url); };
+    probe.src = url;
+    setStatus("Video added below. Watch it back, then download or share the best take.");
+    document.getElementById("takes-h").scrollIntoView({behavior:"smooth"});
+  }
+  phoneInput.addEventListener("change", function(){ handleFile(phoneInput); });
+  uploadInput.addEventListener("change", function(){ handleFile(uploadInput); });
+
+  /* ---------- Takes ---------- */
+  function slugify(s){
+    return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48) || "practice";
+  }
+  function addTake(blob, kind, secs, ext){
+    takeCount += 1;
+    emptyTakes.style.display = "none";
+    var url = URL.createObjectURL(blob);
+    var name = "morning-mic-" + slugify(current.title) + "-take-" + takeCount + "." + ext;
+    var card = document.createElement("div");
+    card.className = "take";
+    var media = document.createElement(kind);
+    media.controls = true; media.playsInline = true; media.src = url;
+    media.setAttribute("aria-label", "Take " + takeCount + " playback");
+    card.appendChild(media);
+    var meta = document.createElement("p");
+    meta.className = "take-meta";
+    var strong = document.createElement("strong");
+    strong.textContent = "Take " + takeCount + " · " + current.title;
+    meta.appendChild(strong);
+    meta.appendChild(document.createTextNode(
+      (secs ? fmtTime(secs) + " · " : "") + (blob.size/1048576).toFixed(1) + " MB · " + name));
+    card.appendChild(meta);
+
+    var controls = document.createElement("div");
+    controls.className = "controls";
+    var dl = document.createElement("a");
+    dl.className = "btn"; dl.href = url; dl.download = name; dl.textContent = "Download";
+    controls.appendChild(dl);
+
+    var file = null;
+    try{ file = new File([blob], name, {type: blob.type || "video/mp4"}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      var share = document.createElement("button");
+      share.type = "button"; share.className = "btn-ghost"; share.textContent = "Share";
+      share.addEventListener("click", function(){
+        navigator.share({files:[file], title: current.title}).catch(function(){});
+      });
+      controls.appendChild(share);
+    }
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn-ghost"; del.textContent = "Delete";
+    del.addEventListener("click", function(){
+      URL.revokeObjectURL(url);
+      card.remove();
+      if(!takesList.children.length) emptyTakes.style.display = "block";
+    });
+    controls.appendChild(del);
+    card.appendChild(controls);
+    takesList.prepend(card);
+  }
+
+  /* ---------- Download this page for GitHub ---------- */
+  $("downloadPageBtn").addEventListener("click", function(){
+    var clone = document.documentElement.cloneNode(true);
+    var list = clone.querySelector("#takesList"); if(list) list.innerHTML = "";
+    var empty = clone.querySelector("#emptyTakes"); if(empty) empty.style.display = "";
+    var vid = clone.querySelector("#preview"); if(vid){ vid.removeAttribute("src"); }
+    var err = clone.querySelector("#stageError"); if(err){ err.classList.remove("on"); err.textContent=""; }
+    var html = "<!doctype html>\n" + clone.outerHTML;
+    var blob = new Blob([html], {type:"text/html"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "video-practice.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    setStatus("Downloaded video-practice.html. Add it to the morning-mic repo as a new file. Leave index.html as it is.");
+  });
+
+  window.addEventListener("pagehide", stopStream);
+
+  loadTopic(TOPICS[0]);
+  applyPrompter();
+})();
+</script>
+</body>
+</html>
