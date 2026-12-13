@@ -52,4 +52,14 @@ export default {
     await env.MAIL.send(new EmailMessage(env.FROM, env.ALERT_TO, raw));
     return new Response("sent", { status: 200 });
   },
+  // Daily keep-alive: one small read so the free Supabase project never looks idle.
+  // It calls the alert function with an id that matches nothing, so it returns no data.
+  async scheduled(event, env) {
+    const r = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/claim_application_alert", {
+      method: "POST",
+      headers: { apikey: env.SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_id: "00000000-0000-0000-0000-000000000000" }),
+    });
+    console.log("keep-alive", r.status);
+  },
 };
