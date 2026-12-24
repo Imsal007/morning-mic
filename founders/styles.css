@@ -89,13 +89,14 @@ section{padding:clamp(72px,10vw,128px) 0}
 .grid{display:grid;gap:16px;margin-top:48px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
 .card h3{font:700 20px/1.2 var(--display);letter-spacing:-.01em}
 .card p{color:var(--muted);font-size:15.5px;margin-top:10px}
 .card .q{font:italic 500 19px/1.35 var(--serif);color:var(--ink);margin:0 0 16px}
 .card .tag{display:block;font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 @media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.g4,.g3{grid-template-columns:1fr}}
+@media (max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}}
 
 /* ---------- before / after ---------- */
 .ba{margin-top:48px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
