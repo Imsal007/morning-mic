@@ -115,7 +115,7 @@
     if (!keep) cueIdx = 0;
     renderBar();
     var empty = !modules.length;
-    $('startBox').hidden = !empty; $('work').hidden = empty; $('ladderWrap').hidden = empty;
+    $('needBox').hidden = true; $('startBox').hidden = !empty; $('work').hidden = empty; $('ladderWrap').hidden = empty;
     if (empty) { renderStart(); return; }
     renderLadder(); renderModule();
   }
