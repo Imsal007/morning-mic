@@ -349,6 +349,7 @@
         <label class="opt"><input type="checkbox" name="tracks" value="Public speaking"><div><b>Public speaking</b> <span>pitches, talks, camera, podcasts</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="Articulation"><div><b>Articulation</b> <span>pace, clarity, filler words</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="Expertise"><div><b>Explaining my expertise</b> <span>clear, short, in my own subject</span></div></label>
+        <label class="opt"><input type="checkbox" name="tracks" value="English speaking practice trial"><div><b>English speaking practice: 10 day trial</b> <span>business English, no card needed, first 30 places</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="Not sure"><div><b>Not sure yet</b> <span>help me work it out</span></div></label>
       </fieldset>
       <label>Where do you get stuck?<textarea name="goal" required placeholder="For example: I freeze on camera, I ramble when I explain the product, or I avoid saying yes to podcasts."></textarea></label>
@@ -564,6 +565,9 @@
     });
     tilt.addEventListener('pointerleave', function(){ card.style.transform = 'rotateY(-7deg) rotateX(3deg)'; });
   }
+
+  // trial link: ?trial=english ticks the English trial option
+  if (/[?&]trial=english/.test(location.search)) { var tb = document.querySelector('input[name="tracks"][value="English speaking practice trial"]'); if (tb) tb.checked = true; }
 
   // application form
   var form = document.getElementById('applyForm'), msg = document.getElementById('formMsg');
