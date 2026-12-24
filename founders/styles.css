@@ -378,3 +378,6 @@ html:not(.js) .stage{display:none}
 .article a.btn-primary,.article a.btn-primary:hover{color:var(--accent-ink);text-decoration:none}
 
 .cta-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.nav-links .ns{display:none}
+@media (max-width:760px){.nav-links .nf{display:none}.nav-links .ns{display:inline}}
+@media (max-width:760px){.nav-links li:nth-child(5){display:none}.nav-links{gap:9px;font-size:13px}.nav-links a.btn{padding-inline:10px}}
