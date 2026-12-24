@@ -124,3 +124,9 @@ Work is on branch `claude/affectionate-einstein-0p1j7o`. That branch is the prod
 ### Open items to confirm
 - Registrant on `founderrehearsal.com` confirmed as the owner (17 Nov 2026). The Cloudflare account also holds a client domain, `farleyfitnesspt.co.uk`, and its Pages project `samuel-farley-pt-demo`; never change those when working on Founder Rehearsal.
 - Whether the owner wants a pull request opened (do not open one unless asked).
+
+### Three practices in one login (24 Dec 2026)
+- Every public page header now lists Founders, English practice, Millionaire mindset, Guides, Sign in, Apply (on small screens the row scrolls sideways). The English and mindset pages are service landing pages (hero, module ladder, how it works, video studio, trial, FAQ), not articles. The page bodies were built from a script and edited by hand since, so edit the HTML directly.
+- Member room has a practice switcher (Founders, English, Millionaire mindset). `modules.program` holds which practice a module belongs to; `modules.position` stays unique per user across all practices, and the room shows a per practice number. `pass_module` unlocks the next module in the same practice.
+- A member starts English or mindset with the button in the room: `start_program(program)` (signed in, consent given, one trial per practice, refuses after 30 starts per practice) copies the templates and writes `program_trials`. `program_preview(program)` lets the room show the module list before starting. The trial length (10 days) is shown but NOT enforced yet: nothing locks after day 10 until Stripe and the owner's rules exist.
+- `private.assign_program` still works by SQL for hand built help. Tested 24 Dec on the owner's real Google sign in: English trial started and 18 modules appeared. That account now has the English modules and one `program_trials` row. Recording, passing and delete-my-data on a real account are still untested.
