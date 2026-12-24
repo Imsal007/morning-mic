@@ -4,8 +4,8 @@
   'use strict';
   var cfg = window.FR || {};
   var $ = function (id) { return document.getElementById(id); };
-  var views = { load: $('v-load'), out: $('v-out'), consent: $('v-consent'), room: $('v-room'), profile: $('v-profile') };
-  function show(name) { for (var k in views) views[k].hidden = k !== name; $('who').hidden = name !== 'room' && name !== 'profile'; $('btnProfile').textContent = name === 'profile' ? 'Back to practice' : 'My profile'; }
+  var views = { load: $('v-load'), out: $('v-out'), consent: $('v-consent'), room: $('v-room'), profile: $('v-profile'), studio: $('v-studio') };
+  function show(name) { for (var k in views) views[k].hidden = k !== name; $('who').hidden = name !== 'room' && name !== 'profile' && name !== 'studio'; $('btnStudio').textContent = name === 'studio' ? 'Back to practice' : 'Video studio'; if (name !== 'studio' && window.FRStudio) window.FRStudio.close(); $('btnProfile').textContent = name === 'profile' ? 'Back to practice' : 'My profile'; }
   function say(el, kind, text) { el.className = 'msg' + (kind ? ' ' + kind : ''); el.textContent = text || ''; }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function clock(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
@@ -422,6 +422,10 @@
       ul.appendChild(li);
     });
   }
+  $('btnStudio').addEventListener('click', function () {
+    if (!views.studio.hidden) { show('room'); window.scrollTo(0, 0); return; }
+    show('studio'); window.scrollTo(0, 0); $('stTitleH').focus({ preventScroll: true }); if (window.FRStudio) window.FRStudio.open();
+  });
   $('btnProfile').addEventListener('click', function () {
     if (!views.profile.hidden) { show('room'); window.scrollTo(0, 0); return; }
     if (busy()) { say($('roomMsg'), 'err', 'Stop the recording first, then open your profile.'); return; }

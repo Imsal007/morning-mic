@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=5c1cbf4c">
-<link rel="stylesheet" href="app.css?v=76ef5ae0">
+<link rel="stylesheet" href="app.css?v=e2e9f4fa">
 </head>
 <body class="app">
 
@@ -21,6 +21,7 @@
     </a>
     <div class="who" id="who" hidden>
       <span id="whoName"></span>
+      <button class="btn btn-ghost btn-sm" id="btnStudio" type="button">Video studio</button>
       <button class="btn btn-ghost btn-sm" id="btnProfile" type="button">My profile</button>
       <button class="btn btn-ghost btn-sm" id="btnOut" type="button">Sign out</button>
     </div>
@@ -234,6 +235,48 @@
     </div>
   </section>
 
+  <!-- video studio -->
+  <section class="studio wrap" id="v-studio" hidden>
+    <div class="profile-head">
+      <span class="eyebrow">Video studio</span>
+      <h1 id="stTitleH" tabindex="-1">Record your speech. <em>Share it if you want to.</em></h1>
+      <p class="lede">Record a short video of your speech, with a clean frame and your name. Your video stays on your device. Nothing is uploaded or saved by us. You can download it, share it from your phone, or delete it.</p>
+    </div>
+    <p class="msg" id="stMsg" role="status"></p>
+    <div class="st-grid">
+      <div class="st-stage">
+        <canvas id="stCanvas" aria-label="Video preview"></canvas>
+        <p class="st-prompt" id="stPrompt" hidden></p>
+        <div class="recorder">
+          <button class="recbtn" id="stRec" type="button" aria-pressed="false" disabled><i></i><span id="stRecLabel">Record</span></button>
+          <div class="rec-meta"><b id="stTime">0:00</b><span>Three minutes at most. Press Record, speak, press Stop.</span></div>
+        </div>
+      </div>
+      <div class="st-side">
+        <fieldset class="st-set" id="stSetup">
+          <legend>Set up my video</legend>
+          <label>Look<select id="stStyle"><option value="podcast">Podcast set</option><option value="plain">Plain</option><option value="sunrise">Sunrise</option><option value="stage">Stage</option></select></label>
+          <label>Shape<select id="stSize"><option value="9:16">Tall (9:16) for Reels, TikTok, Stories</option><option value="1:1">Square (1:1)</option><option value="16:9">Wide (16:9) for LinkedIn, YouTube</option></select></label>
+          <label>Your name <span>(optional)</span><input id="stName" maxlength="40" autocomplete="off"></label>
+          <label>Title or topic <span>(optional)</span><input id="stTitle" maxlength="60" autocomplete="off"></label>
+          <label class="opt"><input type="checkbox" id="stLogo" checked><div>Show "Founder Rehearsal" on my video <span>Untick to remove it.</span></div></label>
+          <label>Words to read <span>(optional, only you see them here)</span><textarea id="stScript" rows="4" maxlength="1200" placeholder="Paste your speech or your three affirmation lines."></textarea></label>
+        </fieldset>
+        <div class="st-review" id="stReview" hidden>
+          <h2>Your video</h2>
+          <video id="stPlayback" controls playsinline></video>
+          <div class="st-actions">
+            <button class="btn btn-primary" id="stShare" type="button">Share video</button>
+            <button class="btn btn-ghost" id="stDownload" type="button">Download</button>
+            <button class="btn btn-ghost" id="stDelete" type="button">Delete</button>
+          </div>
+          <p class="fine">Share opens your phone's share menu, so you choose Facebook, Instagram, TikTok or WhatsApp and press the final post button yourself.</p>
+          <p class="fine" id="stNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <dialog id="account">
@@ -249,7 +292,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="../config.js?v=b7cff98f"></script>
+<script src="studio.js?v=25df743f"></script>
 <script src="practice.js?v=666bd06e"></script>
-<script src="app.js?v=9de20691"></script>
+<script src="app.js?v=0d82a1fe"></script>
 </body>
 </html>
