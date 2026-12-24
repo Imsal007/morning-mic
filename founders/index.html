@@ -272,14 +272,14 @@
       <article class="card reveal">
         <span class="tag">Business English</span>
         <h3>English speaking practice</h3>
-        <p>For meetings, interviews, pitches and presentations when English is your second language. Ten modules, each adjusted to you. Try 10 days with no card for the first 30 people.</p>
+        <p>For meetings, interviews, pitches and presentations when English is your second language. Eighteen modules, each adjusted to you. Try 10 days with no card for the first 30 people.</p>
         <p><a href="english-speaking-practice/">See the English speaking practice page</a></p>
       </article>
       <article class="card reveal">
-        <span class="tag">Daily habit</span>
-        <h3>Positive affirmations, said out loud</h3>
-        <p>A five minute morning routine that doubles as speaking practice for your pace and your voice. No result is promised. It is a calm habit you can judge by listening back.</p>
-        <p><a href="guides/positive-affirmations-to-say-aloud/">Read the affirmations guide</a></p>
+        <span class="tag">Daily practice</span>
+        <h3>Millionaire mindset: positive affirmation practice</h3>
+        <p>Say ambitious lines out loud, record yourself and listen back. Sixteen short modules, a 10 day trial and a video studio. Speaking practice only, with no promise of wealth, income, success, health or mood.</p>
+        <p><a href="millionaire-mindset/">See the millionaire mindset practice page</a></p>
       </article>
     </div>
   </div>
@@ -375,6 +375,7 @@
         <label class="opt"><input type="checkbox" name="tracks" value="Articulation"><div><b>Articulation</b> <span>pace, clarity, filler words</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="Expertise"><div><b>Explaining my expertise</b> <span>clear, short, in my own subject</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="English speaking practice trial"><div><b>English speaking practice: 10 day trial</b> <span>business English, no card needed, first 30 places</span></div></label>
+        <label class="opt"><input type="checkbox" name="tracks" value="Millionaire mindset affirmation practice trial"><div><b>Millionaire mindset: affirmation practice, 10 day trial</b> <span>say ambitious lines out loud, no card needed, first 30 places</span></div></label>
         <label class="opt"><input type="checkbox" name="tracks" value="Not sure"><div><b>Not sure yet</b> <span>help me work it out</span></div></label>
       </fieldset>
       <label>Where do you get stuck?<textarea name="goal" required placeholder="For example: I freeze on camera, I ramble when I explain the product, or I avoid saying yes to podcasts."></textarea></label>
@@ -491,6 +492,7 @@
           <li><a href="guides/pitch-practice-for-founders/">Pitch practice</a></li>
           <li><a href="guides/stop-saying-um/">Stop saying um</a></li>
           <li><a href="english-speaking-practice/">English speaking practice</a></li>
+          <li><a href="millionaire-mindset/">Millionaire mindset practice</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -593,6 +595,7 @@
 
   // trial link: ?trial=english ticks the English trial option
   if (/[?&]trial=english/.test(location.search)) { var tb = document.querySelector('input[name="tracks"][value="English speaking practice trial"]'); if (tb) tb.checked = true; }
+  if (/[?&]trial=mindset/.test(location.search)) { var tm = document.querySelector('input[name="tracks"][value="Millionaire mindset affirmation practice trial"]'); if (tm) tm.checked = true; }
 
   // application form
   var form = document.getElementById('applyForm'), msg = document.getElementById('formMsg');
