@@ -16,7 +16,7 @@
   var here = location.origin + location.pathname;
 
   var MAX_SAVED = 30; // the database enforces the same limit
-  var user = null, modules = [], takes = [], open = null, cueIdx = 0, urls = {};
+  var user = null, allModules = [], modules = [], trials = {}, prog = null, takes = [], open = null, cueIdx = 0, urls = {};
   var P = window.FRPractice, passes = [], recent = [], result = null, scoringNow = false;
 
   /* ---------- sign in ---------- */
@@ -77,16 +77,92 @@
       sb.from('modules').select('*').order('position'),
       sb.from('recordings').select('*').order('created_at'),
       sb.from('attempts').select('module_id,cue_index').eq('passed', true),
-      sb.from('attempts').select('*').order('created_at', { ascending: false }).limit(12)
+      sb.from('attempts').select('*').order('created_at', { ascending: false }).limit(12),
+      sb.from('program_trials').select('program,started_at')
     ]).then(function (res) {
       if (res.some(function (x) { return x.error; })) { show('room'); say($('roomMsg'), 'err', 'We could not load your ladder. Refresh to try again.'); return; }
-      modules = res[0].data; takes = res[1].data; passes = res[2].data; recent = res[3].data;
-      var keep = keepOpen && modules.filter(function (m) { return m.id === keepOpen; })[0];
-      open = keep || modules.filter(function (m) { return m.status === 'current'; })[0] || modules[modules.length - 1] || null;
-      if (!keep) cueIdx = 0;
-      show('room'); renderLadder(); renderModule(); renderCompare();
+      allModules = res[0].data; takes = res[1].data; passes = res[2].data; recent = res[3].data;
+      trials = {}; (res[4].data || []).forEach(function (t) { trials[t.program] = t.started_at; });
+      var count = {}; allModules.forEach(function (m) { count[m.program] = (count[m.program] || 0) + 1; m.num = count[m.program]; });
+      var keepM = keepOpen && allModules.filter(function (m) { return m.id === keepOpen; })[0];
+      if (keepM) prog = keepM.program;
+      else if (!prog || (!count[prog] && !keepOpen)) {
+        var cur = allModules.filter(function (m) { return m.status === 'current'; })[0];
+        prog = cur ? cur.program : (allModules[0] ? allModules[0].program : 'founders');
+      }
+      applyProgram(keepOpen);
+      show('room');
+      renderCompare();
       if (note) { say($('roomMsg'), 'ok', note + (open && open.status === 'current' ? ' Now on module ' + open.position + ': ' + open.title + '.' : '')); window.scrollTo(0, 0); $('modKicker').scrollIntoView({ block: 'center' }); }
     });
+  }
+
+  /* ---------- practices ---------- */
+  var PROGS = [
+    { id: 'founders', name: 'Founders', total: null },
+    { id: 'english', name: 'English', total: 18 },
+    { id: 'mindset', name: 'Millionaire mindset', total: 16 }
+  ];
+  var INTRO = {
+    english: ['Business English practice', 'Practise meetings, interviews, pitches and presentations out loud. Your modules are built around your own job and goal. The 10 day trial needs no card.'],
+    mindset: ['Millionaire mindset practice', 'Say ambitious lines out loud in your own voice. Speaking practice only. No promise of wealth, income, success, health or mood. The 10 day trial needs no card.'],
+    founders: ['Founder practice', 'Founder modules are built for you by hand. Tell us your goal, your subject and any date you are working towards, and we write your ladder.']
+  };
+  function applyProgram(keepOpen) {
+    modules = allModules.filter(function (m) { return m.program === prog; });
+    var keep = keepOpen && modules.filter(function (m) { return m.id === keepOpen; })[0];
+    open = keep || modules.filter(function (m) { return m.status === 'current'; })[0] || modules[modules.length - 1] || null;
+    if (!keep) cueIdx = 0;
+    renderBar();
+    var empty = !modules.length;
+    $('startBox').hidden = !empty; $('work').hidden = empty; $('ladderWrap').hidden = empty;
+    if (empty) { renderStart(); return; }
+    renderLadder(); renderModule();
+  }
+  function renderBar() {
+    var bar = $('progBar'); bar.textContent = '';
+    PROGS.forEach(function (p) {
+      var mine = allModules.filter(function (m) { return m.program === p.id; });
+      var done = mine.filter(function (m) { return m.status === 'passed'; }).length;
+      var b = el('button', p.id === prog ? 'on' : null); b.type = 'button'; b.setAttribute('aria-pressed', String(p.id === prog));
+      b.appendChild(el('b', null, p.name));
+      b.appendChild(el('small', null, mine.length ? done + ' of ' + mine.length + ' passed' : 'Not started'));
+      b.addEventListener('click', function () { if (busy()) return; prog = p.id; resetReview(); applyProgram(); });
+      bar.appendChild(b);
+    });
+  }
+  function renderStart() {
+    var t = INTRO[prog];
+    $('startTitle').textContent = t[0]; $('startText').textContent = t[1];
+    var list = $('startList'); list.textContent = ''; say($('startMsg'));
+    var go = $('btnStart'); go.hidden = prog === 'founders';
+    $('startApply').hidden = prog !== 'founders';
+    go.disabled = false; go.textContent = 'Start my 10 day trial';
+    list.hidden = prog === 'founders';
+    if (prog === 'founders') return;
+    var want = prog;
+    sb.rpc('program_preview', { p_program: want }).then(function (r) {
+      if (want !== prog || r.error || !r.data) return;
+      r.data.forEach(function (m, i) {
+        var li = el('li', i === 0 ? 'current' : 'locked');
+        li.appendChild(el('span', 'n', ('0' + m.pos).slice(-2)));
+        var s = el('span'); s.appendChild(el('b', null, m.title)); s.appendChild(el('small', null, m.brief)); li.appendChild(s);
+        li.appendChild(el('span', 's', i === 0 ? 'Opens first' : ''));
+        list.appendChild(li);
+      });
+    });
+  }
+  $('btnStart').addEventListener('click', function () {
+    var want = prog, go = $('btnStart'); go.disabled = true; go.textContent = 'Opening your modules...';
+    sb.rpc('start_program', { p_program: want }).then(function (r) {
+      if (r.error) { go.disabled = false; go.textContent = 'Start my 10 day trial'; say($('startMsg'), 'err', r.error.message || 'That did not work. Please try again.'); return; }
+      prog = want; loadRoom(null, 'Your trial has started.');
+    });
+  });
+  function trialLine() {
+    var t = trials[prog]; if (!t) return '';
+    var day = Math.floor((Date.now() - new Date(t).getTime()) / 86400000) + 1;
+    return day <= 10 ? 'Trial day ' + day + ' of 10. Do as many modules as you can.' : 'Your 10 day trial window has ended. Email hello@founderrehearsal.com to continue.';
   }
 
   /* ---------- ladder ---------- */
@@ -96,17 +172,17 @@
     modules.forEach(function (m) {
       var li = el('li', m.status + (open && m.id === open.id ? ' open' : ''));
       var b = el('button'); b.type = 'button'; b.disabled = m.status === 'locked';
-      b.appendChild(el('span', 'n', ('0' + m.position).slice(-2)));
+      b.appendChild(el('span', 'n', ('0' + m.num).slice(-2)));
       b.appendChild(el('span', null, m.title));
       b.appendChild(el('span', 's', LABEL[m.status]));
       b.addEventListener('click', function () { if (busy()) return; open = m; cueIdx = 0; resetReview(); renderLadder(); renderModule(); });
       li.appendChild(b); ol.appendChild(li);
     });
-    $('needBox').hidden = !(modules.length === 1 && !modules[0].scoring);
+    $('needBox').hidden = !(prog === 'founders' && modules.length === 1 && !modules[0].scoring);
     var waiting = modules.length && modules.every(function (m) { return m.status === 'passed'; });
     $('ladderNote').textContent = waiting
-      ? 'Your next modules are being written around your application. We will email you when they are ready.'
-      : (modules.length === 1 ? 'Start with your baseline. The rest of your ladder is built around you.' : '');
+      ? (prog === 'founders' ? 'Your next modules are being written around your application. We will email you when they are ready.' : 'All modules passed. Tell us what you need next and we will build more.')
+      : (prog === 'founders' && modules.length === 1 ? 'Start with your baseline. The rest of your ladder is built around you.' : trialLine());
   }
 
   /* ---------- module ---------- */
@@ -114,7 +190,7 @@
   function renderModule() {
     if (!open) { $('work').hidden = true; return; }
     $('work').hidden = false;
-    $('modKicker').textContent = 'Module ' + ('0' + open.position).slice(-2) + (open.scoring ? ' of ' + modules.length : '') + ' · ' + open.track;
+    $('modKicker').textContent = 'Module ' + ('0' + open.num).slice(-2) + ' of ' + modules.length + ' · ' + open.track;
     $('modTitle').textContent = open.title;
     $('modBrief').textContent = open.brief;
     $('modRule').textContent = open.pass_rule; $('modRule').hidden = !open.pass_rule;
@@ -256,9 +332,9 @@
     var tb = $('log'); tb.textContent = '';
     if (!recent.length) { var tr0 = el('tr'), td0 = el('td', null, 'No scores yet. Your first take lands here.'); td0.colSpan = 8; tr0.appendChild(td0); tb.appendChild(tr0); return; }
     recent.forEach(function (a) {
-      var m = modules.filter(function (x) { return x.id === a.module_id; })[0], tr = el('tr');
+      var m = allModules.filter(function (x) { return x.id === a.module_id; })[0], tr = el('tr');
       [new Date(a.created_at).toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }),
-        'M' + (m ? m.position : '?') + '·D' + (a.cue_index + 1), a.clarity === null ? '—' : a.clarity + '%', a.wpm === null ? '—' : a.wpm, a.fillers, clock(a.duration_s)
+        'M' + (m ? m.num : '?') + '·D' + (a.cue_index + 1), a.clarity === null ? '—' : a.clarity + '%', a.wpm === null ? '—' : a.wpm, a.fillers, clock(a.duration_s)
       ].forEach(function (x) { tr.appendChild(el('td', null, String(x))); });
       tr.appendChild(el('td', a.passed ? 'ok' : 'no', a.passed ? 'Pass' : 'Again'));
       var cell = el('td'), d = el('button', 'del', 'Delete'); d.type = 'button';
@@ -412,9 +488,9 @@
   }
   function renderProgress() {
     var ul = $('progList'); ul.textContent = '';
-    var passed = modules.filter(function (m) { return m.status === 'passed'; }).length;
-    $('progSum').textContent = passed + ' of ' + modules.length + (modules.length === 1 ? ' module' : ' modules') + ' passed · ' + takes.length + (takes.length === 1 ? ' saved take' : ' saved takes');
-    modules.forEach(function (m) {
+    var passed = allModules.filter(function (m) { return m.status === 'passed'; }).length;
+    $('progSum').textContent = passed + ' of ' + allModules.length + (allModules.length === 1 ? ' module' : ' modules') + ' passed · ' + takes.length + (takes.length === 1 ? ' saved take' : ' saved takes');
+    allModules.forEach(function (m) {
       var n = takes.filter(function (t) { return t.module_id === m.id; }).length;
       var li = el('li', m.status);
       li.appendChild(el('b', null, m.title));

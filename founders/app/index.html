@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=c7c1df10">
-<link rel="stylesheet" href="app.css?v=e2e9f4fa">
+<link rel="stylesheet" href="app.css?v=d563662c">
 </head>
 <body class="app">
 
@@ -72,10 +72,13 @@
 
   <!-- the room -->
   <section class="room wrap" id="v-room" hidden>
+    <nav class="progbar" id="progBar" aria-label="Your practices"></nav>
     <aside class="side">
+      <div id="ladderWrap">
       <span class="eyebrow">Your ladder</span>
       <ol class="ladder" id="ladder"></ol>
       <p class="ladder-cap" id="ladderNote"></p>
+      </div>
       <div class="need" id="needBox" hidden>
         <p>Your modules are built around you. Tell us your goal, your subject and any date you're working towards.</p>
         <a class="btn btn-primary btn-sm" href="../#apply">Tell us what modules you need</a>
@@ -87,6 +90,19 @@
         <div class="cmp"><span>Latest take <small id="cmpLastWhen"></small></span><audio id="cmpLast" controls preload="none"></audio></div>
       </div>
     </aside>
+
+    <div class="work startbox" id="startBox" hidden>
+      <span class="eyebrow">Start a practice</span>
+      <h1 id="startTitle"></h1>
+      <p class="lede" id="startText"></p>
+      <ol class="ladder preview" id="startList"></ol>
+      <div class="cta-row" style="margin-top:22px">
+        <button class="btn btn-primary" id="btnStart" type="button">Start my 10 day trial</button>
+        <a class="btn btn-primary" id="startApply" href="../#apply" hidden>Tell us what modules you need</a>
+      </div>
+      <p class="msg" id="startMsg"></p>
+      <p class="fine">The first 30 people get a 10 day trial. You do not enter a card.</p>
+    </div>
 
     <div class="work" id="work">
       <div class="mod-head">
@@ -294,6 +310,6 @@
 <script src="../config.js?v=b7cff98f"></script>
 <script src="studio.js?v=25df743f"></script>
 <script src="practice.js?v=666bd06e"></script>
-<script src="app.js?v=0d82a1fe"></script>
+<script src="app.js?v=f0e707c1"></script>
 </body>
 </html>

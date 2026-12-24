@@ -167,3 +167,18 @@ dialog .cta-row{margin-top:6px}
 .st-review{margin-top:16px}.st-review video{width:100%;max-height:60vh;border-radius:12px;background:#000}
 .st-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 @media (max-width:820px){.st-grid{grid-template-columns:1fr}}
+
+/* practice switcher and start panel */
+.progbar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.progbar button{display:grid;gap:4px;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);cursor:pointer;font:inherit}
+.progbar button b{color:var(--ink);font:700 16px/1.2 var(--display)}
+.progbar button small{font-size:12.5px}
+.progbar button.on{border-color:var(--accent);background:var(--accent-soft)}
+.progbar button:hover{border-color:var(--accent)}
+.startbox{max-width:760px}
+.startbox h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);margin-top:10px}
+.startbox .fine{font-size:13px;color:var(--muted);margin-top:14px}
+.ladder.preview{margin-top:22px}
+.ladder.preview li{grid-template-columns:34px 1fr auto}
+.ladder.preview small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media (max-width:560px){.progbar{grid-template-columns:1fr}.progbar button{padding:10px 14px}}
