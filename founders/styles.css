@@ -40,7 +40,7 @@ h1,h2,h3,p{margin:0}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
 .btn-ghost:hover{border-color:var(--muted)}
 .btn-sm{padding:11px 16px;font-size:14px}
-@media (max-width:820px){.nav-links li:not(.keep){display:none}.brand small{display:none}}
+@media (max-width:820px){.brand small{display:none}}
 
 /* ---------- shared ---------- */
 section{padding:clamp(72px,10vw,128px) 0}
@@ -259,7 +259,8 @@ a.card{display:block;text-decoration:none;color:inherit}
 /* ---------- Founder Rehearsal additions ---------- */
 .nav-links a{white-space:nowrap}
 .nav-links a.signin{color:var(--ink)}
-@media (max-width:1100px){.nav-links{gap:20px}.nav-links li:not(.keep):not(:has(.signin)){display:none}}
+@media (max-width:1100px){.nav .wrap{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:8px}.nav nav{order:3;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.nav-links{gap:18px;font-size:14px;width:max-content;padding-bottom:4px}}
+.nav-links a[aria-current="page"]{color:var(--ink)}
 .hero{overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
   background:radial-gradient(420px 420px at var(--mx,74%) var(--my,40%),rgba(69,189,179,.07),transparent 70%)}
